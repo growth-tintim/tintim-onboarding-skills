@@ -39,3 +39,19 @@ ser usada sozinha sempre que você pedir para configurar o Tintim.
 | Skill | O que faz |
 | --- | --- |
 | [`tintim-onboarding`](skills/tintim-onboarding/SKILL.md) | Configura uma conta do zero: conta, WhatsApp, raio-x do atendimento, jornada, links rastreáveis, Meta Ads e Google Ads. |
+
+O fluxo completo, pergunta a pergunta, está em [FLUXO.md](FLUXO.md).
+
+## Como contribuir
+
+A skill inteira é um arquivo de texto: [`skills/tintim-onboarding/SKILL.md`](skills/tintim-onboarding/SKILL.md).
+Mudar o comportamento do assistente é mudar esse texto.
+
+1. **Comentar:** abra uma [issue](https://github.com/growth-tintim/tintim-onboarding-skills/issues/new) dizendo o que
+   aconteceu no teste e o que deveria ter acontecido.
+2. **Editar pelo navegador:** abra o SKILL.md no GitHub, clique no lápis (**Edit this file**), faça a mudança e clique
+   em **Propose changes**. O GitHub cria um pedido de mudança (pull request) para revisão; não precisa instalar nada.
+3. **Testar a sua versão antes de juntar:** no prompt, troque `main` pelo nome do seu branch no link do SKILL.md.
+
+Ao editar, mantenha as regras da conversa do começo do SKILL.md: uma pergunta por mensagem, opções para clicar, nunca
+perguntar o que dá para ler no Tintim e confirmar antes de qualquer escolha definitiva.
