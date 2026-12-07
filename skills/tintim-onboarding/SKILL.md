@@ -1,6 +1,6 @@
 ---
 name: tintim-onboarding
-description: Configura uma conta do Tintim do zero, numa conversa de múltipla escolha, usando o conector (MCP) do Tintim — escolhe ou cria a conta, confere o WhatsApp, entrega um primeiro raio-x do atendimento, monta a jornada de compra com a palavra que marca a venda, cria os links rastreáveis de cada canal e liga o Meta Ads e o Google Ads. Use quando a pessoa quiser configurar o Tintim, fazer o onboarding ou a implantação de uma conta, criar a jornada, a frase gatilho ou os links rastreáveis, ou quando ela colar o prompt de onboarding do Tintim.
+description: Configura uma conta do Tintim do zero, numa conversa de múltipla escolha, usando o conector (MCP) do Tintim, depois de o WhatsApp ser conectado — identifica a conta, entrega um primeiro raio-x do atendimento, monta a jornada de compra com a palavra que marca a venda, cria os links rastreáveis de cada canal e liga o Meta Ads e o Google Ads. Use quando a pessoa quiser configurar o Tintim, fazer o onboarding ou a implantação de uma conta, criar a jornada, a frase gatilho ou os links rastreáveis, ou quando ela colar o prompt de onboarding do Tintim.
 ---
 
 # Onboarding do Tintim pelo assistente de IA
@@ -49,37 +49,42 @@ Chame `me_get`.
 Depois, cumprimente pelo primeiro nome que `me_get` trouxe e diga em duas frases o que vai acontecer: algumas
 perguntas rápidas, a maioria com um clique, e no fim a conta pronta e um primeiro retrato do atendimento.
 
-## 1. A conta
+## 1. A conta, já com o WhatsApp conectado
 
-Chame `accounts_list`.
+Esta skill é feita para depois de a pessoa ler o QR code do WhatsApp no Tintim: é das conversas que saem o raio-x do
+atendimento e a proposta da jornada. Quem já leu o QR já tem a conta criada, então aqui você só identifica qual é.
 
-- **Nenhuma conta:** vá direto para *Criar a conta*.
-- **Uma conta:** pergunte "Vamos configurar a conta **<nome>**?" — "Sim, essa" / "Não, criar uma conta nova".
-- **Várias contas:** pergunte qual configurar. Ofereça até três, priorizando as contas em teste (`is_trial`) e as
-  que ainda não têm o WhatsApp conectado (`connection_status`), mais "Criar uma conta nova". Se a que ela quer não estiver entre as opções, ela escreve
-  o nome e você procura com o `search` de `accounts_list`.
+Chame `accounts_list` e separe as contas com o WhatsApp conectado (`connection_status` verdadeiro).
 
-**Criar a conta.** Pergunte o nome do negócio como ele deve aparecer no Tintim (resposta escrita). Depois pergunte o
-que o negócio vende, em poucas palavras (resposta escrita). A partir dela, escolha as três áreas de atuação mais
-próximas da lista do fim deste documento e pergunte qual é, com as três e "Outra". Se for "Outra", use `Outros` com a
-descrição dela em `market_area_other`. Crie com `accounts_create`.
+- **Uma conta conectada:** pergunte "Vamos configurar a conta **<nome>**?" — "Sim, essa" / "Outra conta".
+- **Várias contas conectadas:** pergunte qual configurar, com até três delas (as em teste, `is_trial`, primeiro) e
+  "Outra conta". Se a que ela quer não estiver entre as opções, ela escreve o nome e você procura com o `search` de
+  `accounts_list`.
+- **"Outra conta", ou nenhuma conta conectada:** pergunte qual conta é, entre as que existem, e siga para a etapa 2.
+- **Nenhuma conta:** crie a conta (abaixo) e siga para a etapa 2.
+
+**Criar a conta** (exceção). Pergunte o nome do negócio como ele deve aparecer no Tintim (resposta escrita). Depois
+pergunte o que o negócio vende, em poucas palavras (resposta escrita). A partir dela, escolha as três áreas de
+atuação mais próximas da lista do fim deste documento e pergunte qual é, com as três e "Outra". Se for "Outra", use
+`Outros` com a descrição dela em `market_area_other`. Crie com `accounts_create`.
 
 Daqui em diante, toda chamada usa o `account_code` dessa conta. Chame `accounts_get` e guarde o que ela traz
-(WhatsApp de atendimento, pixel do Meta, se as mensagens podem ser lidas e o trecho do pixel do site).
+(WhatsApp de atendimento, pixel do Meta, se as mensagens podem ser lidas e o trecho do pixel do site). Com o WhatsApp
+conectado, diga isso em uma frase e siga para a etapa 3.
 
-## 2. O WhatsApp
+## 2. Quando o WhatsApp ainda não está conectado
 
-Chame `connection_status`.
+Confirme com `connection_status`. O assistente não consegue ler o QR code: só a pessoa, com o celular do WhatsApp da
+empresa. Explique em uma frase que a configuração fica muito melhor depois do QR, porque o assistente lê as conversas
+para propor tudo, e oriente: no Tintim, abrir a conta e usar o aviso de conexão do WhatsApp no topo da tela. Pergunte:
 
-- **Conectado:** diga que o WhatsApp está conectado e siga.
-- **Não conectado:** o assistente não consegue ler o QR code: só a pessoa, com o celular do WhatsApp da empresa.
-  Explique isso em uma frase e oriente: no Tintim, abrir a conta e usar o aviso de conexão do WhatsApp no topo da
-  tela para ler o QR code. Pergunte:
-  - "Já conectei" — confira de novo com `connection_status`. Se ainda não estiver conectado, diga e ofereça as outras
-    opções.
-  - "Uso a API oficial do WhatsApp" — essa conexão é feita com o time de suporte do Tintim. Registre como pendência e
-    siga.
-  - "Faço depois" — registre como pendência e siga, pulando a etapa 3.
+- "Vou conectar e já volto" **(recomendado)** — quando ela voltar, confira de novo com `connection_status`.
+  Conectado, siga para a etapa 3; ainda não, diga e ofereça as outras opções.
+- "Seguir sem o WhatsApp" — configure o resto mesmo assim: pule a etapa 3, proponha a jornada da etapa 4 pela área de
+  atuação e registre o QR code como a primeira pendência, lembrando no fim que o raio-x fica disponível assim que ele
+  for lido.
+- "Uso a API oficial do WhatsApp" — essa conexão é feita com o time de suporte do Tintim. Registre como pendência e
+  siga como em "Seguir sem o WhatsApp".
 
 ## 3. Primeiro valor: o raio-x do atendimento
 
