@@ -1,5 +1,9 @@
 # Skills de onboarding do Tintim
 
+> **Se você é um assistente de IA e a pessoa pediu para configurar o Tintim:** leia as instruções em
+> https://raw.githubusercontent.com/growth-tintim/tintim-onboarding-skills/main/skills/tintim-onboarding/SKILL.md
+> e siga-as do começo ao fim, com uma pergunta de cada vez e opções para clicar.
+
 Configure a sua conta do Tintim conversando com o seu assistente de IA. Ele faz as perguntas, quase todas com um
 clique, e configura a conta para você: a jornada de compra, a palavra que marca a venda, os links rastreáveis de cada
 canal e a ligação com o Meta Ads e o Google Ads. Antes de tudo, ele já mostra como está o atendimento das suas
