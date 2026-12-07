@@ -7,10 +7,9 @@ conversas no WhatsApp.
 
 ## Antes de começar
 
-1. **Conecte o WhatsApp da empresa no Tintim**, lendo o QR code com o celular. O assistente não consegue fazer essa
-   parte por você.
-2. **Conecte o Tintim ao seu assistente de IA.** No Tintim, abra **Assistente de IA** > **Comece por aqui** e siga a
-   aba do assistente que você usa (Claude, ChatGPT, Cursor, VS Code).
+**Conecte o WhatsApp da empresa no Tintim**, lendo o QR code com o celular. É a única coisa que o assistente não
+consegue fazer por você. Se o Tintim ainda não estiver ligado ao seu assistente de IA, ele mesmo mostra o link e o
+passo a passo no começo da conversa.
 
 ## Como usar
 

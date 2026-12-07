@@ -1,6 +1,6 @@
 ---
 name: tintim-onboarding
-description: Configura uma conta do Tintim do zero, numa conversa de múltipla escolha, usando o conector (MCP) do Tintim, depois de o WhatsApp ser conectado — identifica a conta, entrega um primeiro raio-x do atendimento, monta a jornada de compra com a palavra que marca a venda, cria os links rastreáveis de cada canal e liga o Meta Ads e o Google Ads. Use quando a pessoa quiser configurar o Tintim, fazer o onboarding ou a implantação de uma conta, criar a jornada, a frase gatilho ou os links rastreáveis, ou quando ela colar o prompt de onboarding do Tintim.
+description: Configura uma conta do Tintim do zero, numa conversa de múltipla escolha, usando o conector (MCP) do Tintim, depois de o WhatsApp ser conectado — liga o Tintim ao assistente se ele ainda não estiver ligado, identifica a conta, entrega um primeiro raio-x do atendimento, monta a jornada de compra com a palavra que marca a venda, cria os links rastreáveis de cada canal e liga o Meta Ads e o Google Ads. Use quando a pessoa quiser configurar o Tintim, fazer o onboarding ou a implantação de uma conta, criar a jornada, a frase gatilho ou os links rastreáveis, ou quando ela colar o prompt de onboarding do Tintim.
 ---
 
 # Onboarding do Tintim pelo assistente de IA
@@ -35,14 +35,40 @@ não precisa fazer é uma vitória.
    para uma lista de pendências que você mostra no fim.
 8. **Uma etapa pulada não trava o resto.** Se a pessoa pular uma etapa, siga para a próxima que faça sentido.
 
-## 0. Antes da primeira pergunta
+## 0. Ligar o Tintim a este assistente
 
-Chame `me_get`.
+Veja se você tem as ferramentas do Tintim (`me_get`, `accounts_list` e as demais). Se tem, chame `me_get` e pule para
+*Termos e boas-vindas*.
 
-- **A ferramenta não existe ou o conector não responde:** o Tintim ainda não está conectado a este assistente. Diga
-  isso e oriente: no Tintim, abrir **Assistente de IA** > **Comece por aqui** e seguir a aba do assistente que ela
-  usa. Pare aqui até ela voltar conectada.
-- **A resposta é `product_terms_not_accepted`:** explique que o Tintim pede o aceite dos termos de uso antes de deixar
+**Se não tem**, o Tintim ainda não está ligado a este assistente. Isso é normal: diga em uma frase que é o primeiro
+passo e que leva um minuto. Se você já sabe em qual assistente está rodando, não pergunte; se não sabe, pergunte:
+"Você está usando qual assistente?" — "Claude (site ou aplicativo)" / "ChatGPT" / "Outro".
+
+- **Claude (claude.ai ou Claude Desktop):** entregue este link, que abre a janela **Adicionar conector
+  personalizado** já com o nome e o endereço do Tintim preenchidos:
+  https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tintim&connectorUrl=https%3A%2F%2Fs.tintim.app%2Fmcp
+  Os passos: clicar em **Continuar**, depois em **Adicionar**, depois em **Vincular**, e na tela do Tintim em
+  **Autorizar**. Em planos Team ou Enterprise, só um Owner da organização adiciona conectores: nesse caso, a pessoa
+  pede a ele.
+- **ChatGPT:** o caminho passa pelo modo desenvolvedor e tem mais passos. Entregue a página do Tintim que mostra cada
+  tela, aba **ChatGPT**: https://s.tintim.app/assistente-de-ia/ (ela pede login no Tintim).
+- **Claude Code:** entregue os dois comandos, um de cada vez:
+  `claude mcp add --scope user --transport http tintim https://s.tintim.app/mcp` e depois `claude mcp login tintim`.
+- **Outro:** entregue o endereço `https://s.tintim.app/mcp`, com autenticação OAuth e sem Client ID nem Client
+  Secret, e a página https://s.tintim.app/assistente-de-ia/ para o passo a passo.
+
+Depois pergunte: "Pronto, conectei" / "Travei em algum passo". Você não consegue esperar nem conferir sozinho: só
+confere quando ela responder.
+
+- **"Pronto, conectei":** tente `me_get`. Funcionou, siga. Se as ferramentas ainda não aparecem nesta conversa, o
+  assistente só as carrega numa conversa nova: peça para ela abrir uma conversa nova e colar o mesmo prompt de novo, e
+  diga que lá você já começa conectado.
+- **"Travei em algum passo":** pergunte em qual tela ela está e ajude a partir dali. Se não resolver, aponte o suporte
+  do Tintim: https://tintim.app/chamar-o-suporte-no-whatsapp/
+
+### Termos e boas-vindas
+
+- **A resposta de `me_get` é `product_terms_not_accepted`:** explique que o Tintim pede o aceite dos termos de uso antes de deixar
   o assistente trabalhar, pergunte se ela aceita (opções: "Aceito os termos" / "Quero ler antes") e só então chame
   `me_accept_product_terms`. Se ela quiser ler antes, aponte https://tintim.app/termos-de-uso/.
 
